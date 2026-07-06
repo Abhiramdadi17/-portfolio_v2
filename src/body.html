@@ -1,0 +1,973 @@
+<!-- ═══════ COLD START — cinematic intro overlay ═══════ -->
+  <div id="power-gate">
+    <div class="pg-scan" aria-hidden="true"></div>
+    <div class="pg-door pg-door-l" aria-hidden="true"></div>
+    <div class="pg-door pg-door-r" aria-hidden="true"></div>
+    <div class="pg-flash" aria-hidden="true"></div>
+
+    <div class="pg-stage">
+      <!-- Beat 1 — blueprint line art (draws via pathLength dashoffset) -->
+      <svg class="pg-blueprint" viewBox="0 0 400 240" fill="none" aria-hidden="true">
+        <rect class="pg-bp" pathLength="1" x="8" y="8" width="384" height="224" rx="8" />
+        <rect class="pg-bp" pathLength="1" x="150" y="52" width="120" height="36" rx="5" />
+        <circle class="pg-bp" pathLength="1" cx="316" cy="150" r="17" />
+        <rect class="pg-bp" pathLength="1" x="168" y="150" width="60" height="30" rx="5" />
+        <path class="pg-bp" pathLength="1" d="M62 176 A 46 46 0 0 1 154 176" />
+      </svg>
+
+      <!-- Beat 2/3 — assembled instrument row -->
+      <div class="pg-parts" aria-hidden="true">
+        <div class="pg-part" data-edge="top">
+          <span class="pg-cell"><span class="led" id="pg-led"></span></span>
+          <span class="pg-lbl">Power</span>
+        </div>
+        <div class="pg-part" data-edge="left">
+          <span class="pg-cell"><span class="pg-switch"><span class="pg-switch-knob"></span></span></span>
+          <span class="pg-lbl">Lights</span>
+        </div>
+        <div class="pg-part" data-edge="right">
+          <span class="pg-cell">
+            <svg width="48" height="30" viewBox="0 0 58 36">
+              <path d="M6 32 A 23 23 0 0 1 52 32" fill="none" stroke="var(--line)" stroke-width="2" />
+              <line id="pg-needle" x1="29" y1="32" x2="29" y2="12" stroke="var(--ink)" stroke-width="2" />
+              <circle cx="29" cy="32" r="3" fill="var(--ink)" />
+            </svg>
+          </span>
+          <span class="pg-lbl">Scroll</span>
+        </div>
+        <div class="pg-part" data-edge="bottom">
+          <span class="pg-cell pg-odo"><span>1</span><span>4</span><span>8</span></span>
+          <span class="pg-lbl">Solved</span>
+        </div>
+        <div class="pg-part" data-edge="top">
+          <span class="pg-readbox" id="pg-readout">STANDBY</span>
+          <span class="pg-lbl">Status</span>
+        </div>
+      </div>
+
+      <!-- Beat 4 — nameplate tiles injected by the intro module -->
+      <div class="pg-name" aria-hidden="true"></div>
+    </div>
+
+    <button class="pg-skip" type="button">Skip →</button>
+  </div>
+
+  <a class="skip" href="#operator">Skip to content</a>
+
+  <!-- ═══════ TITLE BLOCK ═══════ -->
+  <header class="titleblock">
+    <div class="tb-cell tb-logo">AD</div>
+    <div class="tb-cell tb-doc">Abhiram Dadi<small>Plant portfolio · Sheet 1 of 1</small></div>
+    <nav class="tb-cell tb-nav" aria-label="Sections">
+      <a href="#operator"><b>100</b>Operator</a>
+      <a href="#service"><b>200</b>Service</a>
+      <a href="#instruments"><b>300</b>Index</a>
+      <a href="#rnd"><b>400</b>R&amp;D</a>
+      <a href="#log"><b>500</b>Log</a>
+      <a href="#contact"><b>600</b>Contact</a>
+    </nav>
+    <div class="tb-cell tb-rev">REV 2026.07</div>
+    <a class="tb-cell tb-resume" href="Abhiram_Dadi_Resume.pdf" download>Resume ↓</a>
+  </header>
+
+  <main>
+    <!-- ═══════ HERO ═══════ -->
+    <section class="hero wrap" id="top">
+      <div class="hero-eyebrow">
+        <span>Visakhapatnam, IN</span>
+        <span>B.Tech CS · GITAM University</span>
+        <span>Status: <b>Open to work</b></span>
+      </div>
+      <h1><span class="hn">Abhiram</span> <span class="plate-name">Dadi</span></h1>
+      <p class="hero-position">Full-stack engineer who instruments the real world — <em>industrial dashboards</em>,
+        applied ML, and security systems that shipped to a factory floor, a patent office, and an IEEE draft.</p>
+      <p class="hero-meta">Most recent commission: TAG Health Monitor, in service at LLPL Plant 1.</p>
+
+      <!-- signature: the instrument panel -->
+      <div class="panel" role="group" aria-label="Interactive instrument panel">
+        <span class="screw-b" aria-hidden="true"></span>
+        <div class="pm pm-power">
+          <div class="led" id="led-power"></div>
+          <span class="pm-label">Power</span>
+        </div>
+        <div class="pm">
+          <button class="switch" id="lights-switch" aria-pressed="false" aria-label="Toggle day / night theme">
+            <span class="switch-scale" aria-hidden="true"><span>DAY</span><span>NGT</span></span>
+            <span class="switch-knob"></span>
+          </button>
+          <span class="pm-label">Lights</span>
+        </div>
+        <div class="pm">
+          <svg class="gauge" viewBox="0 0 58 36" aria-hidden="true">
+            <path d="M6 32 A 23 23 0 0 1 52 32" fill="none" stroke="var(--line)" stroke-width="2" />
+            <path d="M6 32 A 23 23 0 0 1 14 15" fill="none" stroke="var(--ok)" stroke-width="2" />
+            <path d="M44 15 A 23 23 0 0 1 52 32" fill="none" stroke="var(--accent)" stroke-width="2" />
+            <line class="gauge-needle" id="gauge-needle" x1="29" y1="32" x2="29" y2="12" stroke="var(--ink)"
+              stroke-width="2" />
+            <circle cx="29" cy="32" r="3" fill="var(--ink)" />
+          </svg>
+          <span class="pm-label">Scroll</span>
+        </div>
+        <div class="pm">
+          <div class="odo" id="odo" aria-label="148 LeetCode problems solved">
+            <span class="odo-digit"><span class="odo-strip"
+                data-digit="1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+            <span class="odo-digit"><span class="odo-strip"
+                data-digit="4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+            <span class="odo-digit"><span class="odo-strip"
+                data-digit="8"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          </div>
+          <span class="pm-label">Solved</span>
+        </div>
+        <div class="pm">
+          <div class="readout" id="status-readout">——</div>
+          <span class="pm-label">Status</span>
+        </div>
+        <div class="pm pm-hire">
+          <div class="hire-assembly" id="hire-assembly">
+            <button class="hire-btn" id="hire-btn" aria-label="Contact Abhiram — opens your email app"></button>
+            <button class="hire-cover" id="hire-cover" aria-label="Lift cover to arm the hire button">LIFT</button>
+          </div>
+          <span class="pm-label">Hire</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ AD-100 OPERATOR ═══════ -->
+    <section id="operator">
+      <div class="wrap">
+        <div class="loop-head rv">
+          <span class="loop-tag"><i>AD-100</i> Operator</span>
+          <h2 class="loop-title">Who runs this plant</h2>
+        </div>
+        <div class="operator-grid">
+          <div class="operator-bio rv">
+            <p>I'm a Computer Science undergraduate at <strong>GITAM University</strong> who likes software with
+              consequences: dashboards a plant operator stares at all shift, encryption a patent examiner reads line by
+              line, models a reviewer tries to break.</p>
+            <p>In summer 2026 I built the front-end of an <strong>Industrial IoT operations console</strong> at
+              CarbyneTech — Angular 17, live OPC-UA telemetry, four production zones. Before that: a
+              <strong>patent-filed AES-256 GPS tracking system</strong> designed for a Navy use case, and a neural
+              network that inverts DES transformations at 94%+ token accuracy.</p>
+            <p>Currently drafting an IEEE paper on transformer-based drug-molecule generation, and building a push-based
+              real-time dashboard POC with .NET 8 SignalR.</p>
+          </div>
+          <div class="nameplate rv" aria-label="Specification nameplate">
+            <div class="nameplate-head"><b>SPEC PLATE</b><span>VERIFIED 2026.07</span></div>
+            <dl>
+              <div class="np-row">
+                <dt>Model</dt>
+                <dd>ABHIRAM DADI</dd>
+              </div>
+              <div class="np-row">
+                <dt>Type</dt>
+                <dd>Full-stack engineer</dd>
+              </div>
+              <div class="np-row">
+                <dt>CGPA</dt>
+                <dd class="np-big" id="np-cgpa">8.28 / 10<small>through 6th semester</small></dd>
+              </div>
+              <div class="np-row">
+                <dt>LeetCode</dt>
+                <dd class="np-big" id="np-leetcode">148 solved<small>63 E · 72 M · 13 H — beats 88.2%</small></dd>
+              </div>
+              <div class="np-row">
+                <dt>Patents</dt>
+                <dd>1 filed<small>AES-256 GPS tracking</small></dd>
+              </div>
+              <div class="np-row">
+                <dt>Research</dt>
+                <dd>IEEE — in progress<small>de novo drug discovery</small></dd>
+              </div>
+              <div class="np-row">
+                <dt>Location</dt>
+                <dd>Visakhapatnam, IN</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ AD-200 SERVICE RECORD ═══════ -->
+    <section id="service">
+      <div class="wrap">
+        <div class="loop-head rv">
+          <span class="loop-tag"><i>AD-200</i> Service record</span>
+          <h2 class="loop-title">Field experience</h2>
+        </div>
+        <div class="jobcard rv">
+          <div class="jobcard-head">
+            <div class="jc-cell"><span class="tag-label">Work order</span><b>WO-2026-01</b></div>
+            <div class="jc-cell"><span class="tag-label">Period</span><b>May 16 — Jun 28, 2026</b></div>
+            <div class="jc-cell"><span class="tag-label">Duration</span><b>6 weeks · on-site</b></div>
+            <div class="jc-cell"><span class="tag-label">Result</span><b style="color:var(--ok)">SHIPPED</b></div>
+          </div>
+          <h3 class="jc-role">Software Development Intern</h3>
+          <div class="jc-co">CarbyneTech (India) Pvt. Ltd.</div>
+          <ul class="jc-body">
+            <li>Built the front-end of the <strong>TAG Health Monitor</strong> — an Industrial IoT operations console
+              for LLPL Plant 1's soap-noodle line — in <strong>Angular 17</strong> (standalone components, signals),
+              ingesting OPC-UA telemetry across 4 zones: PSM, Sigma Mixer, Silo, Packaging.</li>
+            <li>Implemented a <strong>13-column sortable, filterable table</strong> surfacing 37 deterministic
+              validation rules and per-batch health scoring across 200+ batches, plus a tag detail drawer with sparkline
+              trends.</li>
+            <li>Built <strong>signal-driven dark/light theming</strong> with instant, reload-free switching — the LIGHTS
+              switch on this page is a small homage.</li>
+            <li>Developed React product pages for the <strong>CarbyneTech SFX9 platform</strong> and contributed
+              front-end sections to the official company website.</li>
+            <li>Owned a <strong>full responsiveness pass</strong> across the dashboard, marketing pages, and company
+              site — breakpoints, sticky-scroll fixes, wide-table mobile patterns.</li>
+          </ul>
+          <div class="jc-stack">
+            <span class="chip">Angular 17</span><span class="chip">TypeScript</span><span class="chip">React</span>
+            <span class="chip">.NET 8</span><span class="chip">ONNX</span><span class="chip">Git / GitHub</span><span
+              class="chip">Responsive CSS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ AD-300 INSTRUMENT INDEX ═══════ -->
+    <section id="instruments">
+      <div class="wrap">
+        <div class="loop-head rv">
+          <span class="loop-tag"><i>AD-300</i> Instrument index</span>
+          <h2 class="loop-title">Everything on the floor</h2>
+          <p class="loop-sub">Every project, tagged and status-tracked — the way my internship dashboard tracks plant
+            instruments. Filter by state, open a row for the datasheet.</p>
+        </div>
+        <div class="filters rv" role="group" aria-label="Filter projects by status">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All <span id="count-all"></span></button>
+          <button class="filter-btn" data-filter="inservice" aria-pressed="false">In service <span
+              id="count-inservice"></span></button>
+          <button class="filter-btn" data-filter="live" aria-pressed="false">Live <span id="count-live"></span></button>
+          <button class="filter-btn" data-filter="commissioning" aria-pressed="false">Commissioning <span
+              id="count-commissioning"></span></button>
+          <button class="filter-btn" data-filter="design" aria-pressed="false">Design only <span
+              id="count-design"></span></button>
+        </div>
+        <div class="index-table rv" id="index-table">
+          <div class="ix-header" aria-hidden="true">
+            <div>Tag</div>
+            <div>Service</div>
+            <div>Class</div>
+            <div>Status</div>
+            <div></div>
+          </div>
+          <!-- rows rendered by script -->
+        </div>
+        <div class="index-foot rv">
+          <a class="btn-sm" href="https://github.com/Abhiramdadi17?tab=repositories" target="_blank" rel="noopener">Full
+            inventory — 20 repos on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ AD-400 R&D ═══════ -->
+    <section id="rnd">
+      <div class="wrap">
+        <div class="loop-head rv">
+          <span class="loop-tag"><i>AD-400</i> R&amp;D</span>
+          <h2 class="loop-title">Research bench</h2>
+        </div>
+        <div class="rnd-grid">
+          <div class="rnd-card rv">
+            <span class="rnd-badge live">IEEE paper · in progress</span>
+            <h3>AI-driven drug discovery</h3>
+            <p>A transformer-based generative pipeline for <strong>de novo molecule design</strong> — SMILES
+              tokenization to encode structures, attention that learns chemical grammar and valence rules from known
+              drug databases.</p>
+            <p>Candidates pass through an <strong>ADMET screening module</strong> — absorption, distribution,
+              metabolism, excretion, toxicity — before they're worth a chemist's time.</p>
+            <div class="smiles" id="smiles-ticker" aria-hidden="true">CC(=O)OC1=CC=CC=C1C(=O)O</div>
+            <div class="mol-panel" aria-hidden="true">
+              <canvas id="mol-canvas" width="380" height="280"></canvas>
+              <p class="mol-cap">Interactive molecule graph · hover to repel nodes</p>
+            </div>
+          </div>
+          <div class="rnd-card rv">
+            <span class="rnd-badge done">Concluded</span>
+            <h3>Neural cryptanalysis of DES</h3>
+            <p>Trained a network on <strong>100K encrypted samples</strong> to model inverse DES transformations — deep
+              learning pointed at classical cryptography.</p>
+
+            <!-- token-accuracy convergence (illustrative trend, endpoint = measured 94%+) -->
+            <div class="des-spark" aria-hidden="true">
+              <div class="des-spark-head">
+                <span class="tag-label">Token accuracy · convergence</span>
+                <span class="des-spark-val">94%+</span>
+              </div>
+              <svg class="des-spark-svg" viewBox="0 0 260 58" preserveAspectRatio="none" role="img"
+                aria-label="Accuracy rising toward 94 percent">
+                <line class="des-spark-grid" x1="0" y1="14" x2="260" y2="14" stroke-dasharray="3 4"
+                  vector-effect="non-scaling-stroke" />
+                <line class="des-spark-grid" x1="0" y1="34" x2="260" y2="34" stroke-dasharray="3 4"
+                  vector-effect="non-scaling-stroke" />
+                <path class="des-spark-area"
+                  d="M8,44 L38,35 L69,27 L99,21 L130,17 L160,14 L191,11 L221,10 L250,9 L250,58 L8,58 Z" />
+                <path class="des-spark-line" d="M8,44 L38,35 L69,27 L99,21 L130,17 L160,14 L191,11 L221,10 L250,9"
+                  vector-effect="non-scaling-stroke" />
+                <circle class="des-spark-dot" cx="250" cy="9" r="3" vector-effect="non-scaling-stroke" />
+              </svg>
+            </div>
+
+            <!-- run readouts -->
+            <dl class="des-specs">
+              <div>
+                <dt>Samples</dt>
+                <dd>100K</dd>
+              </div>
+              <div>
+                <dt>Target</dt>
+                <dd>DES<b>⁻¹</b></dd>
+              </div>
+              <div>
+                <dt>Readout</dt>
+                <dd>Token-level</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>PyTorch</dd>
+              </div>
+            </dl>
+
+            <p class="des-note">Recovering a classical block cipher's inverse from <b>ciphertext alone</b> —
+              cryptanalysis reframed as a learned sequence problem, scored token by token.</p>
+
+            <div class="rnd-stat"><b>94%+</b><span>token-level accuracy</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ AD-500 EVENT LOG ═══════ -->
+    <section id="log">
+      <div class="wrap">
+        <div class="loop-head rv">
+          <span class="loop-tag"><i>AD-500</i> Event log</span>
+          <h2 class="loop-title">Recorded milestones</h2>
+        </div>
+        <div class="log rv">
+          <div class="log-head"><span>timestamp · event · detail</span><span>6 entries</span></div>
+          <div class="log-row"><span class="log-date">2026-06</span><span class="log-event">INTERNSHIP
+              COMPLETED</span><span class="log-note">CarbyneTech · TAG Health Monitor shipped to LLPL Plant 1</span>
+          </div>
+          <div class="log-row"><span class="log-date">2025 —</span><span class="log-event">IEEE PAPER
+              DRAFTING</span><span class="log-note">De novo drug discovery · transformer + ADMET pipeline</span></div>
+          <div class="log-row"><span class="log-date">2024</span><span class="log-event">PATENT FILED</span><span
+              class="log-note">AES-256 encrypted GPS tracking · Navy use case</span></div>
+          <div class="log-row"><span class="log-date">2023 →</span><span class="log-event">SELF-DIRECTED
+              LEARNING</span><span class="log-note">AWS · ML fundamentals · full-stack patterns · ongoing</span></div>
+          <div class="log-row"><span class="log-date">2021</span><span class="log-event">BADMINTON RUNNER-UP</span><span
+              class="log-note">Inter-school championship · state level</span></div>
+          <div class="log-row"><span class="log-date">2015</span><span class="log-event">FIRST BUILD</span><span
+              class="log-note">Solar-powered car · grade 5 science fair</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════ AD-600 WORK REQUEST ═══════ -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="loop-head rv">
+          <span class="loop-tag"><i>AD-600</i> Work request</span>
+        </div>
+        <h2 class="contact-heading rv">Raise a<br>work <em>request.</em></h2>
+        <div class="contact-cells rv">
+          <button class="cc" id="email-copy">
+            <span class="tag-label">Email</span>
+            <b>abhiramdadi2005@gmail.com</b>
+            <small>click to copy ⧉</small>
+          </button>
+          <a class="cc" href="https://github.com/Abhiramdadi17" target="_blank" rel="noopener">
+            <span class="tag-label">GitHub</span>
+            <b>Abhiramdadi17</b>
+            <small>20 public repos →</small>
+          </a>
+          <a class="cc" href="https://www.linkedin.com/in/dadi-abhiram-0b582b293/" target="_blank" rel="noopener">
+            <span class="tag-label">LinkedIn</span>
+            <b>dadi-abhiram-0b582b293/</b>
+            <small>open profile →</small>
+          </a>
+          <a class="cc" href="tel:+919247309527">
+            <span class="tag-label">Phone</span>
+            <b>+91 92473 09527</b>
+            <small>IST · UTC+5:30</small>
+          </a>
+        </div>
+        <p class="contact-note rv">Internships, new-grad roles, or a build you want a second pair of hands on — the
+          fastest route is email. Response time is usually same-day.</p>
+
+        <!-- interactive contact terminal -->
+        <div class="ct-body rv" id="ct-terminal">
+          <div class="ct-bar">
+            <span class="ct-dot alarm"></span><span class="ct-dot warn"></span><span class="ct-dot ok"></span>
+            <span class="ct-title">abhiram@portfolio ~ contact.sh</span>
+          </div>
+          <div class="ct-inner" id="ct-output" role="log" aria-live="polite"></div>
+          <label class="ct-input-row" for="ct-input">
+            <span class="ct-caret" aria-hidden="true">▸</span>
+            <input type="text" id="ct-input" placeholder="type 'help' and press Enter…" autocomplete="off"
+              autocapitalize="off" spellcheck="false" aria-label="Terminal command input">
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ft-cell">Drawn by <b>A. Dadi</b></div>
+    <div class="ft-cell">Checked by <b>the internet</b></div>
+    <div class="ft-cell">Rev <b>2026.07</b></div>
+    <div class="ft-cell">No template. No framework. <b>One HTML file.</b></div>
+  </footer>
+
+  <div id="toast" role="status"></div>
+
+  <div id="mascot" class="mascot" aria-hidden="true">
+    <div class="m-stage">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" class="m-frame" data-pose="neutral">
+        <ellipse class="m-shadow" cx="180" cy="574" rx="72" ry="11" fill="var(--shadow)"></ellipse>
+        <rect x="138" y="338" width="84" height="26" rx="6" fill="#3B4048"></rect>
+        <path d="M159,348 L158,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M201,348 L202,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(158,570) rotate(0) scale(-1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <g class="m-foot-r" transform="translate(202,570) rotate(0) scale(1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <path
+          d="M134,200 Q134,178 158,172 L202,172 Q226,178 226,200 L228,292 Q228,324 223,344 L137,344 Q132,324 132,292 Z"
+          fill="#EDE6DA"></path>
+        <path d="M206,172 Q226,178 226,200 L228,292 Q228,324 223,344 L207,344 Q214,296 212,238 Q211,192 206,172 Z"
+          fill="#DCD2C1" opacity="0.55"></path>
+        <rect x="136" y="344" width="88" height="14" rx="6" fill="#DCD2C1"></rect>
+        <path d="M162,170 Q180,186 198,170 L198,177 Q180,195 162,177 Z" fill="#DCD2C1"></path>
+        <path d="M167,175 Q180,185 193,175" fill="none" stroke="#E8490F" stroke-width="5"></path>
+        <path d="M167,175 L179,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M193,175 L181,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <rect x="175" y="243" width="10" height="8" rx="2" fill="#E8490F"></rect>
+        <g class="m-badge">
+          <rect x="166" y="249" width="28" height="34" rx="3" fill="#F5F1E8"></rect>
+          <rect x="170" y="254" width="9" height="10" rx="1.5" fill="#C98A5E"></rect>
+          <rect x="182" y="256" width="8" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="268" width="20" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="274" width="14" height="3" rx="1.5" fill="#B9B2A4"></rect>
+        </g>
+        <path d="M146,192 L140,244 L108,250" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M146,192 L140,244 L108,250" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="99" cy="247" r="10.5" fill="#C98A5E"></circle>
+        <rect x="66" y="238" width="72" height="8" rx="3" fill="#4A505C"></rect>
+        <ellipse class="m-glow" cx="102" cy="211" rx="46" ry="34" fill="#FFD98A" opacity="0"></ellipse>
+        <rect x="70" y="184" width="64" height="54" rx="4" fill="#2E3138"></rect>
+        <rect class="m-screen" x="75" y="189" width="54" height="44" rx="2" fill="#3E4550"></rect>
+        <rect x="80" y="195" width="20" height="3.5" rx="1.75" fill="#E8490F"></rect>
+        <rect x="80" y="202" width="34" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <rect x="86" y="209" width="26" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <rect x="86" y="216" width="18" height="3.5" rx="1.75" fill="#E8490F"></rect>
+        <rect x="80" y="223" width="30" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <path d="M218,194 L232,250 L206,300" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M218,194 L232,250 L206,300" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="202" cy="306" r="10.5" fill="#C98A5E"></circle>
+        <path d="M154,298 L206,298 L212,342 L148,342 Z" fill="#E4DCCE"></path>
+        <path d="M158,300 L162,340 M202,300 L198,340" stroke="#DCD2C1" stroke-width="3" stroke-linecap="round"
+          fill="none"></path>
+        <rect x="169" y="138" width="22" height="38" fill="#C98A5E"></rect>
+        <rect x="169" y="138" width="22" height="12" fill="#AE7048"></rect>
+        <g class="m-head">
+          <ellipse cx="137" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <ellipse cx="223" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <path d="M141,92 Q141,54 180,54 Q219,54 219,92 L219,118 Q219,152 180,152 Q141,152 141,118 Z" fill="#C98A5E">
+          </path>
+          <path
+            d="M137,100 L137,84 Q137,52 150,42 Q160,30 180,31 Q202,27 214,39 Q224,48 223,84 L223,100 L211,100 L211,90 Q208,80 194,80 Q172,78 156,68 Q150,74 149,84 L149,100 Z"
+            fill="#2B241F"></path>
+          <path d="M156,52 Q172,41 190,44" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M164,63 Q180,53 198,57" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="150" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(-4 162 87)"></rect>
+          <rect x="186" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(4 198 87)"></rect>
+          <path d="M171,133 Q180,141 189,133" fill="none" stroke="#7A4A34" stroke-width="2.6" stroke-linecap="round">
+          </path>
+          <path d="M177,124 Q180,110 183,124 Q180,128 177,124 Z" fill="#AE7048"></path>
+          <g class="m-pupils">
+            <circle cx="163" cy="107" r="3.6" fill="#2A241E"></circle>
+            <circle cx="197" cy="107" r="3.6" fill="#2A241E"></circle>
+          </g>
+          <g class="m-lids">
+            <circle cx="162" cy="106" r="13.5" fill="#C98A5E"></circle>
+            <circle cx="198" cy="106" r="13.5" fill="#C98A5E"></circle>
+          </g>
+          <circle cx="162" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <circle cx="198" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <path d="M178,102 Q180,99 182,102" fill="none" stroke="#2A241E" stroke-width="2.6"></path>
+          <path d="M146,103 L140,106 M214,103 L220,106" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round">
+          </path>
+        </g>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" class="m-frame" data-pose="waving">
+        <ellipse class="m-shadow" cx="180" cy="574" rx="72" ry="11" fill="var(--shadow)"></ellipse>
+        <rect x="138" y="338" width="84" height="26" rx="6" fill="#3B4048"></rect>
+        <path d="M159,348 L158,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M201,348 L202,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(158,570) rotate(0) scale(-1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <g class="m-foot-r" transform="translate(202,570) rotate(0) scale(1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <path
+          d="M134,200 Q134,178 158,172 L202,172 Q226,178 226,200 L228,292 Q228,324 223,344 L137,344 Q132,324 132,292 Z"
+          fill="#EDE6DA"></path>
+        <path d="M206,172 Q226,178 226,200 L228,292 Q228,324 223,344 L207,344 Q214,296 212,238 Q211,192 206,172 Z"
+          fill="#DCD2C1" opacity="0.55"></path>
+        <rect x="136" y="344" width="88" height="14" rx="6" fill="#DCD2C1"></rect>
+        <path d="M162,170 Q180,186 198,170 L198,177 Q180,195 162,177 Z" fill="#DCD2C1"></path>
+        <path d="M167,175 Q180,185 193,175" fill="none" stroke="#E8490F" stroke-width="5"></path>
+        <path d="M167,175 L179,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M193,175 L181,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <rect x="175" y="243" width="10" height="8" rx="2" fill="#E8490F"></rect>
+        <g class="m-badge">
+          <rect x="166" y="249" width="28" height="34" rx="3" fill="#F5F1E8"></rect>
+          <rect x="170" y="254" width="9" height="10" rx="1.5" fill="#C98A5E"></rect>
+          <rect x="182" y="256" width="8" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="268" width="20" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="274" width="14" height="3" rx="1.5" fill="#B9B2A4"></rect>
+        </g>
+        <path d="M146,192 L140,244 L108,250" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M146,192 L140,244 L108,250" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="99" cy="247" r="10.5" fill="#C98A5E"></circle>
+        <rect x="66" y="238" width="72" height="8" rx="3" fill="#4A505C"></rect>
+        <ellipse class="m-glow" cx="102" cy="211" rx="46" ry="34" fill="#FFD98A" opacity="0"></ellipse>
+        <rect x="70" y="184" width="64" height="54" rx="4" fill="#2E3138"></rect>
+        <rect class="m-screen" x="75" y="189" width="54" height="44" rx="2" fill="#3E4550"></rect>
+        <rect x="80" y="195" width="20" height="3.5" rx="1.75" fill="#E8490F"></rect>
+        <rect x="80" y="202" width="34" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <rect x="86" y="209" width="26" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <rect x="86" y="216" width="18" height="3.5" rx="1.75" fill="#E8490F"></rect>
+        <rect x="80" y="223" width="30" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <g class="m-arm-wave">
+          <path d="M218,196 L246,158 L258,116" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+            stroke-linejoin="round"></path>
+          <path d="M218,196 L246,158 L258,116" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+            stroke-linejoin="round"></path>
+          <circle cx="261" cy="106" r="11" fill="#C98A5E"></circle>
+          <path d="M278,96 Q286,106 283,118" fill="none" stroke="#E8490F" stroke-width="3.5" stroke-linecap="round"
+            opacity="0.9"></path>
+          <path d="M283,82 Q295,96 291,113" fill="none" stroke="#E8490F" stroke-width="3.5" stroke-linecap="round"
+            opacity="0.55"></path>
+        </g>
+        <path d="M154,298 L206,298 L212,342 L148,342 Z" fill="#E4DCCE"></path>
+        <path d="M158,300 L162,340 M202,300 L198,340" stroke="#DCD2C1" stroke-width="3" stroke-linecap="round"
+          fill="none"></path>
+        <rect x="169" y="138" width="22" height="38" fill="#C98A5E"></rect>
+        <rect x="169" y="138" width="22" height="12" fill="#AE7048"></rect>
+        <g class="m-head">
+          <ellipse cx="137" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <ellipse cx="223" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <path d="M141,92 Q141,54 180,54 Q219,54 219,92 L219,118 Q219,152 180,152 Q141,152 141,118 Z" fill="#C98A5E">
+          </path>
+          <path
+            d="M137,100 L137,84 Q137,52 150,42 Q160,30 180,31 Q202,27 214,39 Q224,48 223,84 L223,100 L211,100 L211,90 Q208,80 194,80 Q172,78 156,68 Q150,74 149,84 L149,100 Z"
+            fill="#2B241F"></path>
+          <path d="M156,52 Q172,41 190,44" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M164,63 Q180,53 198,57" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="150" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(-4 162 87)"></rect>
+          <rect x="186" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(4 198 87)"></rect>
+          <path d="M171,133 Q180,141 189,133" fill="none" stroke="#7A4A34" stroke-width="2.6" stroke-linecap="round">
+          </path>
+          <path d="M177,124 Q180,110 183,124 Q180,128 177,124 Z" fill="#AE7048"></path>
+          <g class="m-pupils">
+            <circle cx="163" cy="107" r="3.6" fill="#2A241E"></circle>
+            <circle cx="197" cy="107" r="3.6" fill="#2A241E"></circle>
+          </g>
+          <g class="m-lids">
+            <circle cx="162" cy="106" r="13.5" fill="#C98A5E"></circle>
+            <circle cx="198" cy="106" r="13.5" fill="#C98A5E"></circle>
+          </g>
+          <circle cx="162" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <circle cx="198" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <path d="M178,102 Q180,99 182,102" fill="none" stroke="#2A241E" stroke-width="2.6"></path>
+          <path d="M146,103 L140,106 M214,103 L220,106" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round">
+          </path>
+        </g>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" class="m-frame m-flip" data-pose="pointing">
+        <ellipse class="m-shadow" cx="180" cy="574" rx="72" ry="11" fill="var(--shadow)"></ellipse>
+        <rect x="138" y="338" width="84" height="26" rx="6" fill="#3B4048"></rect>
+        <path d="M159,348 L158,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M201,348 L202,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(158,570) rotate(0) scale(-1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <g class="m-foot-r" transform="translate(202,570) rotate(0) scale(1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <path
+          d="M134,200 Q134,178 158,172 L202,172 Q226,178 226,200 L228,292 Q228,324 223,344 L137,344 Q132,324 132,292 Z"
+          fill="#EDE6DA"></path>
+        <path d="M206,172 Q226,178 226,200 L228,292 Q228,324 223,344 L207,344 Q214,296 212,238 Q211,192 206,172 Z"
+          fill="#DCD2C1" opacity="0.55"></path>
+        <rect x="136" y="344" width="88" height="14" rx="6" fill="#DCD2C1"></rect>
+        <path d="M162,170 Q180,186 198,170 L198,177 Q180,195 162,177 Z" fill="#DCD2C1"></path>
+        <path d="M167,175 Q180,185 193,175" fill="none" stroke="#E8490F" stroke-width="5"></path>
+        <path d="M167,175 L179,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M193,175 L181,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <rect x="175" y="243" width="10" height="8" rx="2" fill="#E8490F"></rect>
+        <g class="m-badge">
+          <rect x="166" y="249" width="28" height="34" rx="3" fill="#F5F1E8"></rect>
+          <rect x="170" y="254" width="9" height="10" rx="1.5" fill="#C98A5E"></rect>
+          <rect x="182" y="256" width="8" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="268" width="20" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="274" width="14" height="3" rx="1.5" fill="#B9B2A4"></rect>
+        </g>
+        <path d="M142,196 L132,252 L131,304" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M142,196 L132,252 L131,304" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="131" cy="313" r="10.5" fill="#C98A5E"></circle>
+        <path d="M218,196 L248,172 L274,144" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M218,196 L248,172 L274,144" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(274,144) rotate(-40)" fill="#C98A5E">
+          <circle cx="6" cy="1" r="9.5"></circle>
+          <rect x="8" y="-8.5" width="27" height="8.5" rx="4.25"></rect>
+          <rect x="-1" y="-17" width="9" height="15" rx="4.5"></rect>
+        </g>
+        <path d="M154,298 L206,298 L212,342 L148,342 Z" fill="#E4DCCE"></path>
+        <path d="M158,300 L162,340 M202,300 L198,340" stroke="#DCD2C1" stroke-width="3" stroke-linecap="round"
+          fill="none"></path>
+        <rect x="169" y="138" width="22" height="38" fill="#C98A5E"></rect>
+        <rect x="169" y="138" width="22" height="12" fill="#AE7048"></rect>
+        <g class="m-head">
+          <ellipse cx="137" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <ellipse cx="223" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <path d="M141,92 Q141,54 180,54 Q219,54 219,92 L219,118 Q219,152 180,152 Q141,152 141,118 Z" fill="#C98A5E">
+          </path>
+          <path
+            d="M137,100 L137,84 Q137,52 150,42 Q160,30 180,31 Q202,27 214,39 Q224,48 223,84 L223,100 L211,100 L211,90 Q208,80 194,80 Q172,78 156,68 Q150,74 149,84 L149,100 Z"
+            fill="#2B241F"></path>
+          <path d="M156,52 Q172,41 190,44" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M164,63 Q180,53 198,57" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="150" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(-4 162 87)"></rect>
+          <rect x="186" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(4 198 87)"></rect>
+          <path d="M171,133 Q180,141 189,133" fill="none" stroke="#7A4A34" stroke-width="2.6" stroke-linecap="round">
+          </path>
+          <path d="M177,124 Q180,110 183,124 Q180,128 177,124 Z" fill="#AE7048"></path>
+          <g class="m-pupils">
+            <circle cx="163" cy="107" r="3.6" fill="#2A241E"></circle>
+            <circle cx="197" cy="107" r="3.6" fill="#2A241E"></circle>
+          </g>
+          <g class="m-lids">
+            <circle cx="162" cy="106" r="13.5" fill="#C98A5E"></circle>
+            <circle cx="198" cy="106" r="13.5" fill="#C98A5E"></circle>
+          </g>
+          <circle cx="162" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <circle cx="198" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <path d="M178,102 Q180,99 182,102" fill="none" stroke="#2A241E" stroke-width="2.6"></path>
+          <path d="M146,103 L140,106 M214,103 L220,106" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round">
+          </path>
+        </g>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" class="m-frame" data-pose="crossed">
+        <ellipse class="m-shadow" cx="180" cy="574" rx="72" ry="11" fill="var(--shadow)"></ellipse>
+        <rect x="138" y="338" width="84" height="26" rx="6" fill="#3B4048"></rect>
+        <path d="M159,348 L158,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M201,348 L202,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(158,570) rotate(0) scale(-1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <g class="m-foot-r" transform="translate(202,570) rotate(0) scale(1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <path
+          d="M134,200 Q134,178 158,172 L202,172 Q226,178 226,200 L228,292 Q228,324 223,344 L137,344 Q132,324 132,292 Z"
+          fill="#EDE6DA"></path>
+        <path d="M206,172 Q226,178 226,200 L228,292 Q228,324 223,344 L207,344 Q214,296 212,238 Q211,192 206,172 Z"
+          fill="#DCD2C1" opacity="0.55"></path>
+        <rect x="136" y="344" width="88" height="14" rx="6" fill="#DCD2C1"></rect>
+        <path d="M162,170 Q180,186 198,170 L198,177 Q180,195 162,177 Z" fill="#DCD2C1"></path>
+        <path d="M167,175 Q180,185 193,175" fill="none" stroke="#E8490F" stroke-width="5"></path>
+        <path d="M167,175 L179,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M193,175 L181,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <rect x="175" y="243" width="10" height="8" rx="2" fill="#E8490F"></rect>
+        <g class="m-badge">
+          <rect x="166" y="249" width="28" height="34" rx="3" fill="#F5F1E8"></rect>
+          <rect x="170" y="254" width="9" height="10" rx="1.5" fill="#C98A5E"></rect>
+          <rect x="182" y="256" width="8" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="268" width="20" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="274" width="14" height="3" rx="1.5" fill="#B9B2A4"></rect>
+        </g>
+        <path d="M142,194 L138,238" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M142,194 L138,238" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M138,240 L212,256" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M138,240 L212,256" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="216" cy="258" r="9" fill="#C98A5E"></circle>
+        <path d="M218,194 L222,238" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M218,194 L222,238" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M224,240 L150,264" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M224,240 L150,264" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="146" cy="266" r="10.5" fill="#C98A5E"></circle>
+        <path d="M154,298 L206,298 L212,342 L148,342 Z" fill="#E4DCCE"></path>
+        <path d="M158,300 L162,340 M202,300 L198,340" stroke="#DCD2C1" stroke-width="3" stroke-linecap="round"
+          fill="none"></path>
+        <rect x="169" y="138" width="22" height="38" fill="#C98A5E"></rect>
+        <rect x="169" y="138" width="22" height="12" fill="#AE7048"></rect>
+        <g class="m-head">
+          <ellipse cx="137" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <ellipse cx="223" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <path d="M141,92 Q141,54 180,54 Q219,54 219,92 L219,118 Q219,152 180,152 Q141,152 141,118 Z" fill="#C98A5E">
+          </path>
+          <path
+            d="M137,100 L137,84 Q137,52 150,42 Q160,30 180,31 Q202,27 214,39 Q224,48 223,84 L223,100 L211,100 L211,90 Q208,80 194,80 Q172,78 156,68 Q150,74 149,84 L149,100 Z"
+            fill="#2B241F"></path>
+          <path d="M156,52 Q172,41 190,44" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M164,63 Q180,53 198,57" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="150" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(-4 162 87)"></rect>
+          <rect x="186" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(4 198 87)"></rect>
+          <path d="M171,133 Q180,141 189,133" fill="none" stroke="#7A4A34" stroke-width="2.6" stroke-linecap="round">
+          </path>
+          <path d="M177,124 Q180,110 183,124 Q180,128 177,124 Z" fill="#AE7048"></path>
+          <g class="m-pupils">
+            <circle cx="163" cy="107" r="3.6" fill="#2A241E"></circle>
+            <circle cx="197" cy="107" r="3.6" fill="#2A241E"></circle>
+          </g>
+          <g class="m-lids">
+            <circle cx="162" cy="106" r="13.5" fill="#C98A5E"></circle>
+            <circle cx="198" cy="106" r="13.5" fill="#C98A5E"></circle>
+          </g>
+          <circle cx="162" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <circle cx="198" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <path d="M178,102 Q180,99 182,102" fill="none" stroke="#2A241E" stroke-width="2.6"></path>
+          <path d="M146,103 L140,106 M214,103 L220,106" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round">
+          </path>
+        </g>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" class="m-frame" data-pose="walking">
+        <ellipse class="m-shadow" cx="185" cy="574" rx="95" ry="11" fill="var(--shadow)"></ellipse>
+        <rect x="140" y="338" width="80" height="26" rx="6" fill="#3B4048"></rect>
+        <path d="M156,348 L134,452 L128,554" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M204,348 L224,444 L234,538" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(128,570) rotate(0) scale(-1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <g class="m-foot-r" transform="translate(238,562) rotate(14) scale(1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <path
+          d="M134,200 Q134,178 158,172 L202,172 Q226,178 226,200 L228,292 Q228,324 223,344 L137,344 Q132,324 132,292 Z"
+          fill="#EDE6DA"></path>
+        <path d="M206,172 Q226,178 226,200 L228,292 Q228,324 223,344 L207,344 Q214,296 212,238 Q211,192 206,172 Z"
+          fill="#DCD2C1" opacity="0.55"></path>
+        <rect x="136" y="344" width="88" height="14" rx="6" fill="#DCD2C1"></rect>
+        <path d="M162,170 Q180,186 198,170 L198,177 Q180,195 162,177 Z" fill="#DCD2C1"></path>
+        <path d="M167,175 Q180,185 193,175" fill="none" stroke="#E8490F" stroke-width="5"></path>
+        <path d="M167,175 L179,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M193,175 L181,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <rect x="175" y="243" width="10" height="8" rx="2" fill="#E8490F"></rect>
+        <g class="m-badge">
+          <rect x="166" y="249" width="28" height="34" rx="3" fill="#F5F1E8"></rect>
+          <rect x="170" y="254" width="9" height="10" rx="1.5" fill="#C98A5E"></rect>
+          <rect x="182" y="256" width="8" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="268" width="20" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="274" width="14" height="3" rx="1.5" fill="#B9B2A4"></rect>
+        </g>
+        <path d="M142,194 L128,240 L126,286" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M142,194 L128,240 L126,286" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="126" cy="295" r="10.5" fill="#C98A5E"></circle>
+        <path d="M218,194 L236,242 L244,286" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M218,194 L236,242 L244,286" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="245" cy="295" r="10.5" fill="#C98A5E"></circle>
+        <path d="M154,298 L206,298 L212,342 L148,342 Z" fill="#E4DCCE"></path>
+        <path d="M158,300 L162,340 M202,300 L198,340" stroke="#DCD2C1" stroke-width="3" stroke-linecap="round"
+          fill="none"></path>
+        <rect x="169" y="138" width="22" height="38" fill="#C98A5E"></rect>
+        <rect x="169" y="138" width="22" height="12" fill="#AE7048"></rect>
+        <g class="m-head">
+          <ellipse cx="137" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <ellipse cx="223" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <path d="M141,92 Q141,54 180,54 Q219,54 219,92 L219,118 Q219,152 180,152 Q141,152 141,118 Z" fill="#C98A5E">
+          </path>
+          <path
+            d="M137,100 L137,84 Q137,52 150,42 Q160,30 180,31 Q202,27 214,39 Q224,48 223,84 L223,100 L211,100 L211,90 Q208,80 194,80 Q172,78 156,68 Q150,74 149,84 L149,100 Z"
+            fill="#2B241F"></path>
+          <path d="M156,52 Q172,41 190,44" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M164,63 Q180,53 198,57" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="150" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(-4 162 87)"></rect>
+          <rect x="186" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(4 198 87)"></rect>
+          <path d="M171,133 Q180,141 189,133" fill="none" stroke="#7A4A34" stroke-width="2.6" stroke-linecap="round">
+          </path>
+          <path d="M177,124 Q180,110 183,124 Q180,128 177,124 Z" fill="#AE7048"></path>
+          <g class="m-pupils">
+            <circle cx="163" cy="107" r="3.6" fill="#2A241E"></circle>
+            <circle cx="197" cy="107" r="3.6" fill="#2A241E"></circle>
+          </g>
+          <g class="m-lids">
+            <circle cx="162" cy="106" r="13.5" fill="#C98A5E"></circle>
+            <circle cx="198" cy="106" r="13.5" fill="#C98A5E"></circle>
+          </g>
+          <circle cx="162" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <circle cx="198" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <path d="M178,102 Q180,99 182,102" fill="none" stroke="#2A241E" stroke-width="2.6"></path>
+          <path d="M146,103 L140,106 M214,103 L220,106" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round">
+          </path>
+        </g>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 620" class="m-frame" data-pose="celebrating">
+        <ellipse class="m-shadow" cx="180" cy="574" rx="72" ry="11" fill="var(--shadow)"></ellipse>
+        <rect x="138" y="338" width="84" height="26" rx="6" fill="#3B4048"></rect>
+        <path d="M159,348 L158,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M201,348 L202,552" fill="none" stroke="#3B4048" stroke-width="34" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <g transform="translate(158,570) rotate(0) scale(-1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <g class="m-foot-r" transform="translate(202,570) rotate(0) scale(1,1)">
+          <path d="M-22,-24 L14,-24 Q28,-22 28,-10 L28,0 L-22,0 Q-26,0 -26,-6 L-26,-20 Q-26,-24 -22,-24 Z"
+            fill="#F2EFE8"></path>
+          <path d="M-26,-8 L28,-8 L28,-2 Q28,0 24,0 L-22,0 Q-26,0 -26,-4 Z" fill="#C9C3B6"></path>
+        </g>
+        <path
+          d="M134,200 Q134,178 158,172 L202,172 Q226,178 226,200 L228,292 Q228,324 223,344 L137,344 Q132,324 132,292 Z"
+          fill="#EDE6DA"></path>
+        <path d="M206,172 Q226,178 226,200 L228,292 Q228,324 223,344 L207,344 Q214,296 212,238 Q211,192 206,172 Z"
+          fill="#DCD2C1" opacity="0.55"></path>
+        <rect x="136" y="344" width="88" height="14" rx="6" fill="#DCD2C1"></rect>
+        <path d="M162,170 Q180,186 198,170 L198,177 Q180,195 162,177 Z" fill="#DCD2C1"></path>
+        <path d="M167,175 Q180,185 193,175" fill="none" stroke="#E8490F" stroke-width="5"></path>
+        <path d="M167,175 L179,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <path d="M193,175 L181,248" stroke="#E8490F" stroke-width="5" stroke-linecap="round"></path>
+        <rect x="175" y="243" width="10" height="8" rx="2" fill="#E8490F"></rect>
+        <g class="m-badge">
+          <rect x="166" y="249" width="28" height="34" rx="3" fill="#F5F1E8"></rect>
+          <rect x="170" y="254" width="9" height="10" rx="1.5" fill="#C98A5E"></rect>
+          <rect x="182" y="256" width="8" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="268" width="20" height="3" rx="1.5" fill="#B9B2A4"></rect>
+          <rect x="170" y="274" width="14" height="3" rx="1.5" fill="#B9B2A4"></rect>
+        </g>
+        <path d="M146,192 L140,244 L108,250" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M146,192 L140,244 L108,250" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="99" cy="247" r="10.5" fill="#C98A5E"></circle>
+        <rect x="66" y="238" width="72" height="8" rx="3" fill="#4A505C"></rect>
+        <ellipse class="m-glow" cx="102" cy="211" rx="46" ry="34" fill="#FFD98A" opacity="0"></ellipse>
+        <rect x="70" y="184" width="64" height="54" rx="4" fill="#2E3138"></rect>
+        <rect class="m-screen" x="75" y="189" width="54" height="44" rx="2" fill="#3E4550"></rect>
+        <rect x="80" y="195" width="20" height="3.5" rx="1.75" fill="#E8490F"></rect>
+        <rect x="80" y="202" width="34" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <rect x="86" y="209" width="26" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <rect x="86" y="216" width="18" height="3.5" rx="1.75" fill="#E8490F"></rect>
+        <rect x="80" y="223" width="30" height="3.5" rx="1.75" fill="#9AA3AE"></rect>
+        <path d="M218,196 L234,140 L238,96" fill="none" stroke="#C9BCA5" stroke-width="29" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <path d="M218,196 L234,140 L238,96" fill="none" stroke="#E2D9C9" stroke-width="24" stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <circle cx="239" cy="86" r="11.5" fill="#C98A5E"></circle>
+        <path d="M231,66 L226,54 M239,62 L239,48 M247,66 L253,55" stroke="#E8490F" stroke-width="4"
+          stroke-linecap="round"></path>
+        <circle cx="219" cy="58" r="3" fill="#E8490F"></circle>
+        <circle cx="260" cy="70" r="3" fill="#E8490F"></circle>
+        <path d="M154,298 L206,298 L212,342 L148,342 Z" fill="#E4DCCE"></path>
+        <path d="M158,300 L162,340 M202,300 L198,340" stroke="#DCD2C1" stroke-width="3" stroke-linecap="round"
+          fill="none"></path>
+        <rect x="169" y="138" width="22" height="38" fill="#C98A5E"></rect>
+        <rect x="169" y="138" width="22" height="12" fill="#AE7048"></rect>
+        <g class="m-head">
+          <ellipse cx="137" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <ellipse cx="223" cy="110" rx="7" ry="9" fill="#C98A5E"></ellipse>
+          <path d="M141,92 Q141,54 180,54 Q219,54 219,92 L219,118 Q219,152 180,152 Q141,152 141,118 Z" fill="#C98A5E">
+          </path>
+          <path
+            d="M137,100 L137,84 Q137,52 150,42 Q160,30 180,31 Q202,27 214,39 Q224,48 223,84 L223,100 L211,100 L211,90 Q208,80 194,80 Q172,78 156,68 Q150,74 149,84 L149,100 Z"
+            fill="#2B241F"></path>
+          <path d="M156,52 Q172,41 190,44" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <path d="M164,63 Q180,53 198,57" fill="none" stroke="#3F362E" stroke-width="4" stroke-linecap="round"></path>
+          <rect x="150" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(-4 162 87)"></rect>
+          <rect x="186" y="84" width="24" height="6" rx="3" fill="#2B241F" transform="rotate(4 198 87)"></rect>
+          <path d="M168,132 Q180,135 192,132 Q190,146 180,147 Q170,146 168,132 Z" fill="#5E3325"></path>
+          <path d="M169.5,132.4 Q180,135 190.5,132.4 Q190,137 180,138.8 Q170,137 169.5,132.4 Z" fill="#FFFFFF"></path>
+          <path d="M177,124 Q180,110 183,124 Q180,128 177,124 Z" fill="#AE7048"></path>
+          <g class="m-pupils">
+            <circle cx="163" cy="107" r="3.6" fill="#2A241E"></circle>
+            <circle cx="197" cy="107" r="3.6" fill="#2A241E"></circle>
+          </g>
+          <g class="m-lids">
+            <circle cx="162" cy="106" r="13.5" fill="#C98A5E"></circle>
+            <circle cx="198" cy="106" r="13.5" fill="#C98A5E"></circle>
+          </g>
+          <circle cx="162" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <circle cx="198" cy="106" r="16" fill="#FFFFFF" fill-opacity="0.07" stroke="#2A241E" stroke-width="2.6">
+          </circle>
+          <path d="M178,102 Q180,99 182,102" fill="none" stroke="#2A241E" stroke-width="2.6"></path>
+          <path d="M146,103 L140,106 M214,103 L220,106" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round">
+          </path>
+        </g>
+      </svg>
+    </div>
+    <div class="m-fx"></div>
+  </div>

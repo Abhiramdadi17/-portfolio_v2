@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhiram Dadi — Portfolio</title>
+<meta name="description" content="Abhiram Dadi — full-stack engineer. Industrial dashboards (Angular/.NET), applied ML, security. Patent filed, IEEE research in progress.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23E8490F'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' font-weight='700' fill='%23FFF' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Abhiram Dadi — Portfolio">
+<meta property="og:description" content="Full-stack engineer. Industrial dashboards, applied ML, security. Patent filed · IEEE research · CarbyneTech intern.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<!-- COLD START: decide before first paint whether the cinematic intro plays -->
+<script>
+(function () {
+  var d = document.documentElement, rm = false, done = false;
+  try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  try { done = sessionStorage.getItem('pg-powered') === '1'; } catch (e) {}
+  if (rm || done) { d.classList.add('pg-suppress'); window.__introActive = false; }
+  else { d.classList.add('pg-active'); window.__introActive = true; }
+})();
+</script>
+<noscript><style>#power-gate{display:none!important;}</style></noscript>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- COLD START fallbacks — never strand a visitor behind the overlay -->
+<script>
+window.__revealFallback = function () {
+  if (window.__gateDone) return;
+  window.__gateDone = true;
+  document.documentElement.classList.add('pg-force-reveal');
+  try { sessionStorage.setItem('pg-powered', '1'); } catch (e) {}
+  if (window.__runBoot) window.__runBoot();
+};
+/* fast fallback: intro engine didn't signal Motion-ready within ~2.2s → reveal now */
+addEventListener('DOMContentLoaded', function () {
+  if (!window.__introActive) return;
+  setTimeout(function () { if (!window.__motionLoaded && !window.__gateDone) window.__revealFallback(); }, 2200);
+});
+/* hard watchdog: whatever happens, the page is revealed by 8s */
+setTimeout(function () { if (window.__introActive && !window.__gateDone) window.__revealFallback(); }, 8000);
+</script>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
